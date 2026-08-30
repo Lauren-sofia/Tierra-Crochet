@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tierra Crochet</title>
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+
+    <!-- ================= CSS ================= -->
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fff8ec;
+            color: #171717;
+            font-family: "DM Sans", sans-serif;
+        }
+
+
+        /* ================= HEADER ================= */
+
+        .header {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            background-color: #fff8ec;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo img {
+            width: 140px;
+            height: 140px;
+            object-fit: contain;
+        }
+
+        .menu {
+            display: flex;
+            gap: 40px;
+        }
+
+        .menu a {
+            color: #171717;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 17px;
+            padding: 10px 0;
+        }
+
+        .menu a:hover,
+        .menu a.activo {
+            color: #7b2f91;
+            border-bottom: 4px solid #7b2f91;
+        }
+
+        .carrito {
+            border: none;
+            background: none;
+            font-size: 28px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        #contador {
+            position: absolute;
+            top: -5px;
+            right: -8px;
+            background: #3aa58c;
+            color: white;
+            border-radius: 50%;
+            font-size: 11px;
+            padding: 4px 7px;
+        }
+
+
+        /* ================= INICIO ================= */
+
+        .inicio {
+            min-height: 380px;
+            display: grid;
+            grid-template-columns: 45% 55%;
+            background-color: #ecd8eb;
+        }
+
+        .inicio-texto {
+            padding: 50px 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .inicio-texto h1 {
+            font-family: "Playfair Display", serif;
+            font-size: 55px;
+            margin-bottom: 5px;
+        }
+
+        .inicio-texto h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 27px;
+            font-weight: 400;
+        }
+
+        .inicio-texto h2 span {
+            color: #7b2f91;
+        }
+
+        .inicio-texto p {
+            margin-top: 20px;
+            line-height: 1.6;
+            font-size: 17px;
+            max-width: 500px;
+        }
+
+        .boton {
+            background-color: #a951c4;
+            color: white;
+            width: fit-content;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .boton:hover {
+            background-color: #7b2f91;
+        }
+
+        .inicio-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+
+        /* ================= DESTACADOS ================= */
+
+        .destacados {
+            padding: 30px 7%;
+            text-align: center;
+        }
+
+        .destacados h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 28px;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        .productos-destacados {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 35px;
+        }
+
+        .productos-destacados img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 25px;
+        }
+
+
+        /* ================= CARACTERISTICAS ================= */
+
+        .caracteristicas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            padding: 25px 8%;
+            text-align: center;
+        }
+
+        .icono {
+            font-size: 50px;
+        }
+
+        .caracteristica h3 {
+            font-size: 21px;
+            margin: 8px 0;
+        }
+
+        .caracteristica p {
+            font-size: 17px;
+            line-height: 1.4;
+        }
+
+
+        /* ================= SOBRE NOSOTROS ================= */
+
+        .nosotros {
+            display: grid;
+            grid-template-columns: 45% 55%;
+            gap: 20px;
+            padding: 50px 5%;
+            align-items: center;
+        }
+
+        .nosotros-texto {
+            background-color: #ecd8eb;
+            padding: 50px;
+            border-radius: 25px;
+        }
+
+        .nosotros-texto h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 50px;
+            font-weight: 400;
+            margin-bottom: 5px;
+        }
+
+        .nosotros-texto p {
+            font-size: 18px;
+            line-height: 1.55;
+            margin: 18px 0;
+        }
+
+        .galeria {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .galeria img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 25px;
+        }
+
+        .galeria img:last-child {
+            grid-column: 1 / 3;
+            height: 290px;
+        }
+
+
+        /* ================= CATALOGO ================= */
+
+        .catalogo {
+            padding: 40px 5%;
+        }
+
+        .titulo-seccion {
+            text-align: center;
+            background-color: #ecd8eb;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .titulo-seccion h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 60px;
+            font-weight: 400;
+        }
+
+        .titulo-seccion p {
+            font-size: 20px;
+        }
+
+        .filtros {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .filtro {
+            border: none;
+            background-color: #fff8ec;
+            padding: 10px 35px;
+            border-radius: 20px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .filtro:hover,
+        .filtro.activo {
+            background-color: #b75bd0;
+            color: white;
+        }
+
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 35px;
+        }
+
+        .producto {
+            text-align: center;
+        }
+
+        .producto img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 25px;
+        }
+
+        .producto h3 {
+            margin-top: 15px;
+            font-size: 19px;
+        }
+
+        .precio {
+            background-color: #ecd8eb;
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 10px;
+            margin: 12px 0;
+            font-weight: bold;
+        }
+
+        .producto button {
+            border: none;
+            background-color: #8c3ba5;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .producto button:hover {
+            background-color: #642575;
+        }
+
+
+        /* ================= BLOG ================= */
+
+        .blog {
+            padding: 60px 7%;
+            text-align: center;
+        }
+
+        .blog h2,
+        .contacto h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 50px;
+            font-weight: 400;
+            margin-bottom: 30px;
+        }
+
+        .articulos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .articulos article {
+            background-color: #ecd8eb;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: left;
+        }
+
+        .articulos h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .articulos p {
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .articulos a {
+            color: #7b2f91;
+            font-weight: bold;
+        }
+
+
+        /* ================= CONTACTO ================= */
+
+        .contacto {
+            padding: 60px 10%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            background-color: #ecd8eb;
+        }
+
+        .contacto p {
+            font-size: 18px;
+            line-height: 1.5;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        form input,
+        form textarea {
+            border: 1px solid #777;
+            border-radius: 10px;
+            padding: 15px;
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        form textarea {
+            height: 130px;
+            resize: none;
+        }
+
+        form button {
+            border: none;
+            background-color: #8c3ba5;
+            color: white;
+            padding: 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        form button:hover {
+            background-color: #642575;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background-color: #fff8ec;
+            text-align: center;
+            padding: 35px;
+        }
+
+        footer h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 35px;
+        }
+
+        footer p {
+            margin-top: 10px;
+        }
+
+
+        /* ================= CARRITO ================= */
+
+        .ventana {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .carrito-contenido {
+            width: 90%;
+            max-width: 450px;
+            background: #fff8ec;
+            padding: 30px;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .carrito-contenido h2 {
+            font-family: "Playfair Display", serif;
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .cerrar {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            border: none;
+            background: none;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 900px) {
+
+            .menu {
+                gap: 15px;
+            }
+
+            .menu a {
+                font-size: 13px;
+            }
+
+            .inicio,
+            .nosotros,
+            .contacto {
+                grid-template-columns: 1fr;
+            }
+
+            .productos,
+            .productos-destacados {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .caracteristicas,
+            .articulos {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .header {
+                height: auto;
+                min-height: 80px;
+            }
+
+            .logo img {
+                width: 80px;
+                height: 80px;
+            }
+
+            .menu {
+                gap: 7px;
+            }
+
+            .menu a {
+                font-size: 9px;
+            }
+
+            .carrito {
+                font-size: 22px;
+            }
+
+            .inicio-texto {
+                padding: 40px 7%;
+            }
+
+            .inicio-texto h1 {
+                font-size: 40px;
+            }
+
+            .inicio-texto h2 {
+                font-size: 22px;
+            }
+
+            .productos,
+            .productos-destacados {
+                grid-template-columns: 1fr;
+            }
+
+            .nosotros-texto {
+                padding: 25px;
+            }
+
+            .nosotros-texto h2,
+            .titulo-seccion h2 {
+                font-size: 40px;
+            }
+
+            .galeria {
+                grid-template-columns: 1fr;
+            }
+
+            .galeria img:last-child {
+                grid-column: auto;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="header">
+
+    <a href="#inicio" class="logo">
+        <img src="imagenes/logo.png" alt="Tierra Crochet">
+    </a>
+
+    <nav class="menu">
+
+        <a href="#inicio" class="activo">
+            INICIO
+        </a>
+
+        <a href="#nosotros">
+            SOBRE NOSOTROS
+        </a>
+
+        <a href="#catalogo">
+            CATALOGO
+        </a>
+
+        <a href="#blog">
+            BLOG
+        </a>
+
+        <a href="#contacto">
+            CONTACTO
+        </a>
+
+    </nav>
+
+
+    <button class="carrito" onclick="mostrarCarrito()">
+
+        🛍️
+
+        <span id="contador">
+            0
+        </span>
+
+    </button>
+
+</header>
+
+
+
+<!-- ================= INICIO ================= -->
+
+<section id="inicio" class="inicio">
+
+    <div class="inicio-texto">
+
+        <h1>
+            Tierra crochet
+        </h1>
+
+        <h2>
+            Moda que se teje,
+            <span>estilo que se nota</span>
+        </h2>
+
+        <p>
+            Accesorios hechos a mano a través del tejido
+            a crochet. Transformamos hilos en piezas únicas
+            y con estilo, pensadas para acompañarte
+            en tu día a día.
+        </p>
+
+        <a href="#catalogo" class="boton">
+            Ver catálogo
+        </a>
+
+    </div>
+
+
+    <div class="inicio-imagen">
+
+        <img
+            src="imagenes/portada.jpg"
+            alt="Bolsos tejidos a crochet"
+        >
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= DESTACADOS ================= -->
+
+<section class="destacados">
+
+    <h2>
+        Descubre nuestros accesorios destacados
+    </h2>
+
+
+    <div class="productos-destacados">
+
+        <img
+            src="imagenes/llavero1.jpg"
+            alt="Llavero crochet"
+        >
+
+        <img
+            src="imagenes/bolso1.jpg"
+            alt="Bolso crochet"
+        >
+
+        <img
+            src="imagenes/bolso2.jpg"
+            alt="Bolso crochet"
+        >
+
+        <img
+            src="imagenes/llavero2.jpg"
+            alt="Llavero crochet"
+        >
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= CARACTERISTICAS ================= -->
+
+<section class="caracteristicas">
+
+    <div class="caracteristica">
+
+        <div class="icono">
+            🧶
+        </div>
+
+        <h3>
+            Material de calidad
+        </h3>
+
+        <p>
+            Seleccionamos los mejores
+            materiales para ti.
+        </p>
+
+    </div>
+
+
+    <div class="caracteristica">
+
+        <div class="icono">
+            📍
+        </div>
+
+        <h3>
+            Envíos seguros
+        </h3>
+
+        <p>
+            Recibes tus accesorios
+            en la puerta de tu hogar.
+        </p>
+
+    </div>
+
+
+    <div class="caracteristica">
+
+        <div class="icono">
+            💗
+        </div>
+
+        <h3>
+            Diseños únicos
+        </h3>
+
+        <p>
+            Piezas exclusivas que
+            realzan tu estilo.
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= SOBRE NOSOTROS ================= -->
+
+<section id="nosotros" class="nosotros">
+
+
+    <div class="nosotros-texto">
+
+        <h2>
+            Sobre nosotros
+        </h2>
+
+        <p>
+            Tierra Crochet nació del amor por los detalles,
+            la creatividad y el deseo de crear accesorios
+            que transmitan personalidad.
+        </p>
+
+        <p>
+            Creemos que cada bolso y llavero no es solo
+            un objeto, sino una pieza de arte hecha con
+            paciencia, dedicación y materiales de calidad.
+        </p>
+
+        <p>
+            Nos mueve la moda artesanal y el compromiso
+            de entregarte un producto único,
+            confeccionado a tu gusto y listo para
+            acompañarte a todos lados.
+        </p>
+
+    </div>
+
+
+    <div class="galeria">
+
+        <img
+            src="imagenes/bolso1.jpg"
+            alt="Bolso tejido"
+        >
+
+        <img
+            src="imagenes/bolso2.jpg"
+            alt="Bolso tejido"
+        >
+
+        <img
+            src="imagenes/llavero3.jpg"
+            alt="Llavero tejido"
+        >
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= CATALOGO ================= -->
+
+<section id="catalogo" class="catalogo">
+
+
+    <div class="titulo-seccion">
+
+        <h2>
+            Catálogo
+        </h2>
+
+        <p>
+            Accesorios artesanales únicos.
+        </p>
+
+    </div>
+
+
+    <div class="filtros">
+
+        <button
+            class="filtro activo"
+            onclick="filtrarProductos('todos', this)"
+        >
+            Todos
+        </button>
+
+
+        <button
+            class="filtro"
+            onclick="filtrarProductos('llaveros', this)"
+        >
+            Llaveros
+        </button>
+
+
+        <button
+            class="filtro"
+            onclick="filtrarProductos('bolsos', this)"
+        >
+            Bolsos
+        </button>
+
+    </div>
+
+
+
+    <div class="productos">
+
+
+        <!-- LLAVERO 1 -->
+
+        <div
+            class="producto"
+            data-categoria="llaveros"
+        >
+
+            <img
+                src="imagenes/llavero1.jpg"
+                alt="Llavero flor"
+            >
+
+            <h3>
+                Llavero flor
+            </h3>
+
+            <p class="precio">
+                $12.000
+            </p>
+
+            <button
+                onclick="agregarCarrito('Llavero flor', 12000)"
+            >
+                Agregar al carrito
+            </button>
+
+        </div>
+
+
+
+        <!-- LLAVERO 2 -->
+
+        <div
+            class="producto"
+            data-categoria="llaveros"
+        >
+
+            <img
+                src="imagenes/llavero2.jpg"
+                alt="Llavero tortuga"
+            >
+
+            <h3>
+                Llavero tortuga
+            </h3>
+
+            <p class="precio">
+                $20.000
+            </p>
+
+            <button
+                onclick="agregarCarrito('Llavero tortuga', 20000)"
+            >
+                Agregar al carrito
+            </button>
+
+        </div>
+
+
+
+        <!-- LLAVERO 3 -->
+
+        <div
+            class="producto"
+            data-categoria="llaveros"
+        >
+
+            <img
+                src="imagenes/llavero3.jpg"
+                alt="Llavero flor"
+            >
+
+            <h3>
+                Llavero flor
+            </h3>
+
+            <p class="precio">
+                $15.000
+            </p>
+
+            <button
+                onclick="agregarCarrito('Llavero flor', 15000)"
+            >
+                Agregar al carrito
+            </button>
+
+        </div>
+
+
+
+        <!-- LLAVERO 4 -->
+
+        <div
+            class="producto"
+            data-categoria="llaveros"
+        >
+
+            <img
+                src="imagenes/llavero4.jpg"
+                alt="Llavero pollito"
+            >
+
+            <h3>
+                Llavero pollito
+            </h3>
+
+            <p class="precio">
+                $12.000
+            </p>
+
+            <button
+                onclick="agregarCarrito('Llavero pollito', 12000)"
+            >
+                Agregar al carrito
+            </button>
+
+        </div>
+
+
+
+        <!-- BOLSO 1 -->
+
+        <div
+            class="producto"
+            data-categoria="bolsos"
+        >
+
+            <img
+                src="imagenes/bolso1.jpg"
+                alt="Bolso crochet"
+            >
+
+            <h3>
+                Bolso tejido
+            </h3>
+
+            <p class="precio">
+                $45.000
+            </p>
+
+            <button
+                onclick="agregarCarrito('Bolso tejido', 45000)"
+            >
+                Agregar al carrito
+            </button>
+
+        </div>
+
+
+
+        <!-- BOLSO 2 -->
+
+        <div
+            class="producto"
+            data-categoria="bolsos"
+        >
+
+            <img
+                src="imagenes/bolso2.jpg"
+                alt="Bolso crochet"
+            >
+
+            <h3>
+                Bolso artesanal
+            </h3>
+
+            <p class="precio">
+                $50.000
+            </p>
+
+            <button
+                onclick="agregarCarrito('Bolso artesanal', 50000)"
+            >
+                Agregar al carrito
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= BLOG ================= -->
+
+<section id="blog" class="blog">
+
+    <h2>
+        Blog
+    </h2>
+
+
+    <div class="articulos">
+
+
+        <article>
+
+            <h3>
+                ¿Por qué elegir accesorios tejidos?
+            </h3>
+
+            <p>
+                Los accesorios tejidos a mano son únicos
+                y permiten expresar tu personalidad.
+            </p>
+
+            <a href="#">
+                Leer más →
+            </a>
+
+        </article>
+
+
+        <article>
+
+            <h3>
+                El arte detrás del crochet
+            </h3>
+
+            <p>
+                Cada pieza requiere tiempo,
+                creatividad y dedicación.
+            </p>
+
+            <a href="#">
+                Leer más →
+            </a>
+
+        </article>
+
+
+        <article>
+
+            <h3>
+                Cuida tus accesorios de crochet
+            </h3>
+
+            <p>
+                Aprende algunos consejos para conservar
+                tus productos favoritos.
+            </p>
+
+            <a href="#">
+                Leer más →
+            </a>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= CONTACTO ================= -->
+
+<section id="contacto" class="contacto">
+
+
+    <div>
+
+        <h2>
+            Contáctanos
+        </h2>
+
+        <p>
+            ¿Tienes alguna pregunta?
+            Escríbenos y estaremos felices de ayudarte.
+        </p>
+
+    </div>
+
+
+    <form onsubmit="enviarFormulario(event)">
+
+        <input
+            type="text"
+            placeholder="Tu nombre"
+            required
+        >
+
+        <input
+            type="email"
+            placeholder="Tu correo"
+            required
+        >
+
+        <textarea
+            placeholder="Escribe tu mensaje"
+            required
+        ></textarea>
+
+        <button type="submit">
+            Enviar mensaje
+        </button>
+
+    </form>
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <h2>
+        Tierra crochet
+    </h2>
+
+    <p>
+        Moda que se teje, estilo que se nota.
+    </p>
+
+    <p>
+        © 2026 Tierra Crochet
+    </p>
+
+</footer>
+
+
+
+<!-- ================= CARRITO ================= -->
+
+<div
+    id="ventanaCarrito"
+    class="ventana"
+>
+
+    <div class="carrito-contenido">
+
+        <button
+            class="cerrar"
+            onclick="cerrarCarrito()"
+        >
+            ×
+        </button>
+
+        <h2>
+            Tu carrito
+        </h2>
+
+        <div id="listaCarrito">
+
+            <p>
+                Tu carrito está vacío.
+            </p>
+
+        </div>
+
+        <h3 id="total">
+            Total: $0
+        </h3>
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+    // ================= CARRITO =================
+
+    let carrito = [];
+
+
+    function agregarCarrito(nombre, precio) {
+
+        carrito.push({
+            nombre: nombre,
+            precio: precio
+        });
+
+
+        document.getElementById("contador").textContent =
+            carrito.length;
+
+
+        alert(
+            nombre +
+            " fue agregado al carrito 🧶"
+        );
+
+    }
+
+
+
+    // ================= MOSTRAR CARRITO =================
+
+    function mostrarCarrito() {
+
+        const ventana =
+            document.getElementById("ventanaCarrito");
+
+        const lista =
+            document.getElementById("listaCarrito");
+
+        const total =
+            document.getElementById("total");
+
+
+        ventana.style.display = "flex";
+
+        lista.innerHTML = "";
+
+
+        if (carrito.length === 0) {
+
+            lista.innerHTML =
+                "<p>Tu carrito está vacío.</p>";
+
+            total.textContent =
+                "Total: $0";
+
+            return;
+
+        }
+
+
+        let suma = 0;
+
+
+        carrito.forEach(function(producto) {
+
+            const elemento =
+                document.createElement("p");
+
+
+            elemento.textContent =
+                producto.nombre +
+                " - $" +
+                producto.precio.toLocaleString("es-CO");
+
+
+            elemento.style.marginBottom = "10px";
+
+
+            lista.appendChild(elemento);
+
+
+            suma += producto.precio;
+
+        });
+
+
+        total.textContent =
+            "Total: $" +
+            suma.toLocaleString("es-CO");
+
+    }
+
+
+
+    // ================= CERRAR CARRITO =================
+
+    function cerrarCarrito() {
+
+        document.getElementById(
+            "ventanaCarrito"
+        ).style.display = "none";
+
+    }
+
+
+
+    // ================= FILTRAR PRODUCTOS =================
+
+    function filtrarProductos(categoria, boton) {
+
+        const productos =
+            document.querySelectorAll(".producto");
+
+
+        const botones =
+            document.querySelectorAll(".filtro");
+
+
+        botones.forEach(function(boton) {
+
+            boton.classList.remove("activo");
+
+        });
+
+
+        boton.classList.add("activo");
+
+
+        productos.forEach(function(producto) {
+
+            if (
+                categoria === "todos" ||
+                producto.dataset.categoria === categoria
+            ) {
+
+                producto.style.display = "block";
+
+            } else {
+
+                producto.style.display = "none";
+
+            }
+
+        });
+
+    }
+
+
+
+    // ================= FORMULARIO =================
+
+    function enviarFormulario(event) {
+
+        event.preventDefault();
+
+
+        alert(
+            "¡Gracias por contactarnos! 💜 " +
+            "Hemos recibido tu mensaje."
+        );
+
+
+        event.target.reset();
+
+    }
+
+
+
+    // ================= MENU ACTIVO =================
+
+    const enlaces =
+        document.querySelectorAll(".menu a");
+
+
+    enlaces.forEach(function(enlace) {
+
+        enlace.addEventListener("click", function() {
+
+            enlaces.forEach(function(item) {
+
+                item.classList.remove("activo");
+
+            });
+
+
+            this.classList.add("activo");
+
+        });
+
+    });
+
+</script>
+
+
+</body>
+</html>
